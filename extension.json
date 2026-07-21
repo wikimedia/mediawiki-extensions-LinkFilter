@@ -39,9 +39,24 @@
 		}
 	},
 	"SpecialPages": {
-		"LinkApprove": "SpecialLinkApprove",
-		"LinkEdit": "SpecialLinkEdit",
-		"LinksHome": "SpecialLinksHome",
+		"LinkApprove": {
+			"class": "SpecialLinkApprove",
+			"services": [
+				"ConnectionProvider"
+			]
+		},
+		"LinkEdit": {
+			"class": "SpecialLinkEdit",
+			"services": [
+				"PermissionManager"
+			]
+		},
+		"LinksHome": {
+			"class": "SpecialLinksHome",
+			"services": [
+				"ConnectionProvider"
+			]
+		},
 		"LinkRedirect": "SpecialLinkRedirect",
 		"LinkSubmit": "SpecialLinkSubmit"
 	},
@@ -64,7 +79,12 @@
 	],
 	"APIModules": {
 		"linkedit": "ApiLinkEdit",
-		"linkfilter": "ApiLinkFilter",
+		"linkfilter": {
+			"class": "ApiLinkFilter",
+			"services": [
+				"ConnectionProvider"
+			]
+		},
 		"linksubmit": "ApiLinkSubmit"
 	},
 	"LogTypes": [

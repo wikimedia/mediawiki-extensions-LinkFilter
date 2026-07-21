@@ -1,6 +1,6 @@
 <?php
 
-use MediaWiki\MediaWikiServices;
+use Wikimedia\Rdbms\IConnectionProvider;
 
 /**
  * LinkFilter API module for approving and rejecting user-submitted links.
@@ -10,6 +10,14 @@ use MediaWiki\MediaWikiServices;
  * @see https://www.mediawiki.org/wiki/API:Extensions#ApiSampleApiExtension.php
  */
 class ApiLinkFilter extends ApiBase {
+
+	public function __construct(
+		ApiMain $mainModule,
+		string $moduleName,
+		private readonly IConnectionProvider $dbProvider,
+	) {
+		parent::__construct( $mainModule, $moduleName );
+	}
 
 	public function execute() {
 		// Get the request parameters
@@ -24,7 +32,7 @@ class ApiLinkFilter extends ApiBase {
 			return '';
 		}
 
-		$dbw = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_PRIMARY );
+		$dbw = $this->dbProvider->getPrimaryDatabase();
 		$dbw->update(
 			'link',
 			[ 'link_status' => intval( $status ) ],

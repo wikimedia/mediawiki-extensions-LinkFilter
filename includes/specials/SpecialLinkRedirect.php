@@ -2,9 +2,6 @@
 
 class SpecialLinkRedirect extends UnlistedSpecialPage {
 
-	/**
-	 * Constructor
-	 */
 	public function __construct() {
 		parent::__construct( 'LinkRedirect' );
 	}

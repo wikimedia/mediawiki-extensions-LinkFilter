@@ -1,8 +1,8 @@
 <?php
 
 use MediaWiki\Feed\FeedItem;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
+use Wikimedia\Rdbms\IConnectionProvider;
 
 /**
  * Links' homepage -- a listing of user-submitted links.
@@ -12,10 +12,9 @@ use MediaWiki\Title\Title;
  */
 class SpecialLinksHome extends SpecialPage {
 
-	/**
-	 * Constructor
-	 */
-	public function __construct() {
+	public function __construct(
+		private readonly IConnectionProvider $dbProvider,
+	) {
 		parent::__construct( 'LinksHome' );
 	}
 
@@ -53,7 +52,7 @@ class SpecialLinksHome extends SpecialPage {
 			return '';
 		}
 
-		$dbr = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_REPLICA );
+		$dbr = $this->dbProvider->getReplicaDatabase();
 
 		// This query is a lot simpler than the ugly one used by BlogPage et
 		// al. which uses three tables and has that nasty subquery

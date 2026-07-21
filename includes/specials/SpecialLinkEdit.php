@@ -1,15 +1,14 @@
 <?php
 
 use MediaWiki\Html\Html;
-use MediaWiki\MediaWikiServices;
+use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\Title\Title;
 
 class SpecialLinkEdit extends UnlistedSpecialPage {
 
-	/**
-	 * Constructor
-	 */
-	public function __construct() {
+	public function __construct(
+		private readonly PermissionManager $permissionManager,
+	) {
 		parent::__construct( 'LinkEdit' );
 	}
 
@@ -68,8 +67,7 @@ class SpecialLinkEdit extends UnlistedSpecialPage {
 			// e.g. if the page is protected and they're not allowed to edit protected pages
 			// (weird, yet possible, edge case if linkadmin permissions are assigned to a group
 			// that *cannot* change protection settings)
-			$services = MediaWikiServices::getInstance();
-			if ( !$services->getPermissionManager()->userCan( 'edit', $user, $title ) ) {
+			if ( !$this->permissionManager->userCan( 'edit', $user, $title ) ) {
 				$out->addHTML( Html::errorBox( $this->msg(
 					'protectedpagetext'
 				)->parse() ) );

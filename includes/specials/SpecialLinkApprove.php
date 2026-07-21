@@ -1,7 +1,7 @@
 <?php
 
 use MediaWiki\Html\Html;
-use MediaWiki\MediaWikiServices;
+use Wikimedia\Rdbms\IConnectionProvider;
 
 /**
  * A restricted special page for approving and rejecting user-submitted links.
@@ -11,7 +11,9 @@ use MediaWiki\MediaWikiServices;
  */
 class SpecialLinkApprove extends SpecialPage {
 
-	public function __construct() {
+	public function __construct(
+		private readonly IConnectionProvider $dbProvider,
+	) {
 		parent::__construct( 'LinkApprove' );
 	}
 
@@ -163,7 +165,7 @@ class SpecialLinkApprove extends SpecialPage {
 			$status = ( $request->getVal( 'action' ) === 'accept' ?
 					LinkStatus::APPROVED : LinkStatus::REJECTED );
 
-			$dbw = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_PRIMARY );
+			$dbw = $this->dbProvider->getPrimaryDatabase();
 			$dbw->update(
 				'link',
 				// 1 = accept; 2 = reject
