@@ -5,5 +5,6 @@
 		]
 	},
 	"linkfilter-all": "ಎಲ್ಲಾ",
-	"linkfilter-title": "ಶೀರ್ಷಿಕೆ"
+	"linkfilter-title": "ಶೀರ್ಷಿಕೆ",
+	"linkfilter-time-hours": "{{PLURAL:$1|ಒಂದು ಗಂಟೆ|$1 ಗಂಟೆಗಳ}}"
 }
