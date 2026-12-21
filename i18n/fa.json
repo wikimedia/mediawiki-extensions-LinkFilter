@@ -68,6 +68,7 @@
 	"linkfilter-edit-summary": "پیوند تازه",
 	"linkfilter-no-results": "هیچ صفحه‌ای پیدا نشد.",
 	"linkfilter-feed-title": "پیوندهای {{SITENAME}}",
+	"log-action-filter-linkfilter": "پالایش برپایهٔ کنش:",
 	"group-linkadmin": "مدیران پیوند",
 	"group-linkadmin-member": "{{GENDER:$1|مدیریت پیوند}}",
 	"grouppage-linkadmin": "{{ns:project}}:مدیران پیوند",
